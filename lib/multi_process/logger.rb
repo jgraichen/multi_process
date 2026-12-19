@@ -53,12 +53,12 @@ module MultiProcess
     def output(process, line, opts = {})
       opts[:delimiter] ||= ' |'
       name = if opts[:name]
-               opts[:name].to_s.dup
-             elsif process
-               process.title.to_s.rjust(@colwidth, ' ')
-             else
-               (' ' * @colwidth)
-             end
+        opts[:name].to_s.dup
+      elsif process
+        process.title.to_s.rjust(@colwidth, ' ')
+      else
+        (' ' * @colwidth)
+      end
 
       io = opts[:io] || @out
       if @last_name == name && collapse?
